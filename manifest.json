@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Educlia Cheat",
+  "version": "1.4.2",
+  "description": "Exàmens i exercicis pendents d'Educlia per assignatura, amb recordatoris, dashboard web i calendari en imatge. No oficial.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://educlia.com/*",
+    "https://hockeyfantasy.eu/educheat/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Educlia Cheat",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://educlia.com/dashboard*",
+        "https://educlia.com/student/dashboard*"
+      ],
+      "js": [
+        "parser.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://hockeyfantasy.eu/educheat/*"
+      ],
+      "js": [
+        "site.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://elmeuescriptori.gestioeducativa.gencat.cat/*"
+      ],
+      "js": [
+        "isard-page.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://elmeuescriptori.gestioeducativa.gencat.cat/*"
+      ],
+      "js": [
+        "isard.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { --red: #dc2626; --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #fff; --soft: #f9fafb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #f3f4f6; --muted: #9ca3af; --line: #374151; --bg: #111827; --soft: #1f2937; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 360px; font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 14px; margin: 0; }
+    h1 span { color: var(--red); }
+    .sync { color: var(--muted); font-size: 11px; }
+    main { max-height: 420px; overflow-y: auto; }
+    .item { display: block; padding: 10px 14px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; border-left: 3px solid transparent; }
+    .item:hover { background: var(--soft); }
+    .item.exam { border-left-color: var(--red); }
+    .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .title { font-weight: 600; }
+    .when { white-space: nowrap; font-size: 12px; font-weight: 600; }
+    .when.urgent { color: var(--red); }
+    .when.past { color: var(--muted); text-decoration: line-through; }
+    .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--red); color: #fff; margin-right: 4px; vertical-align: 1px; }
+    .code { font-weight: 600; color: var(--ink); }
+    nav { display: flex; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    nav button { flex: 0 0 auto; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+    nav button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    nav .n { opacity: .7; margin-left: 3px; }
+    .section { padding: 8px 14px 4px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--soft); border-bottom: 1px solid var(--line); }
+    .empty { padding: 24px 14px; text-align: center; color: var(--muted); }
+    footer { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    button, .btn { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: inherit; cursor: pointer; text-align: center; text-decoration: none; }
+    button.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    button:disabled { opacity: .6; cursor: default; }
+    header { gap: 8px; }
+    header .sync { margin-left: auto; }
+    .dash { flex: 0 0 auto; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    #gate { padding: 22px 18px 18px; text-align: center; display: grid; gap: 8px; }
+    #gate[hidden] { display: none; }
+    .gate-ico { font-size: 28px; }
+    .gate-t { font-weight: 700; font-size: 14px; margin: 0; }
+    .gate-s { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+    .acct { padding: 0 14px 10px; font-size: 11px; color: var(--muted); text-align: center; }
+    .acct a { color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span>●</span> Educlia Cheat</h1>
+    <span class="sync" id="sync"></span>
+    <button id="dash" class="dash" title="Obrir el dashboard web">Dashboard</button>
+  </header>
+  <section id="gate" hidden>
+    <div class="gate-ico">🔒</div>
+    <p class="gate-t">Inicia sessió per veure les teves tasques</p>
+    <p class="gate-s">Necessites un compte gratuït d'Educlia Cheat. Sense compte, l'extensió no mostra cap tasca ni envia cap avís.</p>
+    <button id="login" class="primary">Entrar</button>
+    <button id="signup">Crear compte</button>
+  </section>
+  <nav id="tabs"></nav>
+  <main id="list"></main>
+  <footer id="foot">
+    <button id="refresh">Actualitzar</button>
+    <button id="png" class="primary">Calendari PNG</button>
+  </footer>
+  <div id="acct" class="acct" hidden><span id="acct-mail"></span> · <a href="#" id="logout">Tancar sessió</a></div>
+  <script src="parser.js"></script>
+  <script src="calendar.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
